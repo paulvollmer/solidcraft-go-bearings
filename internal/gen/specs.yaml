@@ -1,0 +1,789 @@
+- name: "604"
+  description: "604 (4 × 12 × 4)"
+  bore: 4.0
+  outside_diameter: 12.0
+  width: 4.0
+  chamfer: 0.2
+  ball_pitch_diameter: 8.0
+  ball_diameter: 2.32
+  number_of_balls: 6
+
+- name: "605"
+  description: "605 (5 × 14 × 5)"
+  bore: 5.0
+  outside_diameter: 14.0
+  width: 5.0
+  chamfer: 0.2
+  ball_pitch_diameter: 9.5
+  ball_diameter: 2.61
+  number_of_balls: 7
+
+- name: "606"
+  description: "606 (6 × 17 × 6)"
+  bore: 6.0
+  outside_diameter: 17.0
+  width: 6.0
+  chamfer: 0.3
+  ball_pitch_diameter: 11.5
+  ball_diameter: 3.19
+  number_of_balls: 7
+
+- name: "607"
+  description: "607 (7 × 19 × 6)"
+  bore: 7.0
+  outside_diameter: 19.0
+  width: 6.0
+  chamfer: 0.3
+  ball_pitch_diameter: 13.0
+  ball_diameter: 3.48
+  number_of_balls: 7
+
+- name: "608"
+  description: "608 (8 × 22 × 7)"
+  bore: 8.0
+  outside_diameter: 22.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 15.0
+  ball_diameter: 4.06
+  number_of_balls: 7
+
+- name: "609"
+  description: "609 (9 × 24 × 7)"
+  bore: 9.0
+  outside_diameter: 24.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 16.5
+  ball_diameter: 4.35
+  number_of_balls: 7
+
+- name: "623"
+  description: "623 (3 × 10 × 4)"
+  bore: 3.0
+  outside_diameter: 10.0
+  width: 4.0
+  chamfer: 0.15
+  ball_pitch_diameter: 6.5
+  ball_diameter: 2.03
+  number_of_balls: 6
+
+- name: "624"
+  description: "624 (4 × 13 × 5)"
+  bore: 4.0
+  outside_diameter: 13.0
+  width: 5.0
+  chamfer: 0.2
+  ball_pitch_diameter: 8.5
+  ball_diameter: 2.61
+  number_of_balls: 6
+
+- name: "625"
+  description: "625 (5 × 16 × 5)"
+  bore: 5.0
+  outside_diameter: 16.0
+  width: 5.0
+  chamfer: 0.3
+  ball_pitch_diameter: 10.5
+  ball_diameter: 3.19
+  number_of_balls: 6
+
+- name: "626"
+  description: "626 (6 × 19 × 6)"
+  bore: 6.0
+  outside_diameter: 19.0
+  width: 6.0
+  chamfer: 0.3
+  ball_pitch_diameter: 12.5
+  ball_diameter: 3.77
+  number_of_balls: 6
+
+- name: "627"
+  description: "627 (7 × 22 × 7)"
+  bore: 7.0
+  outside_diameter: 22.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 14.5
+  ball_diameter: 4.35
+  number_of_balls: 6
+
+- name: "629"
+  description: "629 (9 × 26 × 8)"
+  bore: 9.0
+  outside_diameter: 26.0
+  width: 8.0
+  chamfer: 0.3
+  ball_pitch_diameter: 17.5
+  ball_diameter: 4.93
+  number_of_balls: 6
+
+- name: "634"
+  description: "634 (4 × 16 × 5)"
+  bore: 4.0
+  outside_diameter: 16.0
+  width: 5.0
+  chamfer: 0.3
+  ball_pitch_diameter: 10.0
+  ball_diameter: 3.48
+  number_of_balls: 5
+
+- name: "635"
+  description: "635 (5 × 19 × 6)"
+  bore: 5.0
+  outside_diameter: 19.0
+  width: 6.0
+  chamfer: 0.3
+  ball_pitch_diameter: 12.0
+  ball_diameter: 4.06
+  number_of_balls: 5
+
+- name: "683"
+  description: "683 (3 × 7 × 3)"
+  bore: 3.0
+  outside_diameter: 7.0
+  width: 3.0
+  chamfer: 0.1
+  ball_pitch_diameter: 5.0
+  ball_diameter: 1.16
+  number_of_balls: 8
+
+- name: "684"
+  description: "684 (4 × 9 × 4)"
+  bore: 4.0
+  outside_diameter: 9.0
+  width: 4.0
+  chamfer: 0.1
+  ball_pitch_diameter: 6.5
+  ball_diameter: 1.45
+  number_of_balls: 8
+
+- name: "685"
+  description: "685 (5 × 11 × 5)"
+  bore: 5.0
+  outside_diameter: 11.0
+  width: 5.0
+  chamfer: 0.15
+  ball_pitch_diameter: 8.0
+  ball_diameter: 1.74
+  number_of_balls: 9
+
+- name: "686"
+  description: "686 (6 × 13 × 5)"
+  bore: 6.0
+  outside_diameter: 13.0
+  width: 5.0
+  chamfer: 0.15
+  ball_pitch_diameter: 9.5
+  ball_diameter: 2.03
+  number_of_balls: 9
+
+- name: "687"
+  description: "687 (7 × 14 × 5)"
+  bore: 7.0
+  outside_diameter: 14.0
+  width: 5.0
+  chamfer: 0.15
+  ball_pitch_diameter: 10.5
+  ball_diameter: 2.03
+  number_of_balls: 10
+
+- name: "688"
+  description: "688 (8 × 16 × 5)"
+  bore: 8.0
+  outside_diameter: 16.0
+  width: 5.0
+  chamfer: 0.2
+  ball_pitch_diameter: 12.0
+  ball_diameter: 2.32
+  number_of_balls: 10
+
+- name: "689"
+  description: "689 (9 × 17 × 5)"
+  bore: 9.0
+  outside_diameter: 17.0
+  width: 5.0
+  chamfer: 0.2
+  ball_pitch_diameter: 13.0
+  ball_diameter: 2.32
+  number_of_balls: 11
+
+- name: "693"
+  description: "693 (3 × 8 × 4)"
+  bore: 3.0
+  outside_diameter: 8.0
+  width: 4.0
+  chamfer: 0.15
+  ball_pitch_diameter: 5.5
+  ball_diameter: 1.45
+  number_of_balls: 7
+
+- name: "694"
+  description: "694 (4 × 11 × 4)"
+  bore: 4.0
+  outside_diameter: 11.0
+  width: 4.0
+  chamfer: 0.15
+  ball_pitch_diameter: 7.5
+  ball_diameter: 2.03
+  number_of_balls: 7
+
+- name: "695"
+  description: "695 (5 × 13 × 4)"
+  bore: 5.0
+  outside_diameter: 13.0
+  width: 4.0
+  chamfer: 0.2
+  ball_pitch_diameter: 9.0
+  ball_diameter: 2.32
+  number_of_balls: 7
+
+- name: "696"
+  description: "696 (6 × 15 × 5)"
+  bore: 6.0
+  outside_diameter: 15.0
+  width: 5.0
+  chamfer: 0.2
+  ball_pitch_diameter: 10.5
+  ball_diameter: 2.61
+  number_of_balls: 7
+
+- name: "697"
+  description: "697 (7 × 17 × 5)"
+  bore: 7.0
+  outside_diameter: 17.0
+  width: 5.0
+  chamfer: 0.3
+  ball_pitch_diameter: 12.0
+  ball_diameter: 2.90
+  number_of_balls: 8
+
+- name: "698"
+  description: "698 (8 × 19 × 6)"
+  bore: 8.0
+  outside_diameter: 19.0
+  width: 6.0
+  chamfer: 0.3
+  ball_pitch_diameter: 13.5
+  ball_diameter: 3.19
+  number_of_balls: 8
+
+- name: "699"
+  description: "699 (9 × 20 × 6)"
+  bore: 9.0
+  outside_diameter: 20.0
+  width: 6.0
+  chamfer: 0.3
+  ball_pitch_diameter: 14.5
+  ball_diameter: 3.19
+  number_of_balls: 8
+
+- name: "6000"
+  description: "6000 (10 × 26 × 8)"
+  bore: 10.0
+  outside_diameter: 26.0
+  width: 8.0
+  chamfer: 0.3
+  ball_pitch_diameter: 18.0
+  ball_diameter: 4.64
+  number_of_balls: 7
+
+- name: "6001"
+  description: "6001 (12 × 28 × 8)"
+  bore: 12.0
+  outside_diameter: 28.0
+  width: 8.0
+  chamfer: 0.3
+  ball_pitch_diameter: 20.0
+  ball_diameter: 4.64
+  number_of_balls: 8
+
+- name: "6002"
+  description: "6002 (15 × 32 × 9)"
+  bore: 15.0
+  outside_diameter: 32.0
+  width: 9.0
+  chamfer: 0.3
+  ball_pitch_diameter: 23.5
+  ball_diameter: 4.93
+  number_of_balls: 9
+
+- name: "6003"
+  description: "6003 (17 × 35 × 10)"
+  bore: 17.0
+  outside_diameter: 35.0
+  width: 10.0
+  chamfer: 0.3
+  ball_pitch_diameter: 26.0
+  ball_diameter: 5.22
+  number_of_balls: 9
+
+- name: "6004"
+  description: "6004 (20 × 42 × 12)"
+  bore: 20.0
+  outside_diameter: 42.0
+  width: 12.0
+  chamfer: 0.6
+  ball_pitch_diameter: 31.0
+  ball_diameter: 6.38
+  number_of_balls: 9
+
+- name: "6005"
+  description: "6005 (25 × 47 × 12)"
+  bore: 25.0
+  outside_diameter: 47.0
+  width: 12.0
+  chamfer: 0.6
+  ball_pitch_diameter: 36.0
+  ball_diameter: 6.38
+  number_of_balls: 11
+
+- name: "6006"
+  description: "6006 (30 × 55 × 13)"
+  bore: 30.0
+  outside_diameter: 55.0
+  width: 13.0
+  chamfer: 1.0
+  ball_pitch_diameter: 42.5
+  ball_diameter: 7.25
+  number_of_balls: 11
+
+- name: "6007"
+  description: "6007 (35 × 62 × 14)"
+  bore: 35.0
+  outside_diameter: 62.0
+  width: 14.0
+  chamfer: 1.0
+  ball_pitch_diameter: 48.5
+  ball_diameter: 7.83
+  number_of_balls: 12
+
+- name: "6008"
+  description: "6008 (40 × 68 × 15)"
+  bore: 40.0
+  outside_diameter: 68.0
+  width: 15.0
+  chamfer: 1.0
+  ball_pitch_diameter: 54.0
+  ball_diameter: 8.12
+  number_of_balls: 13
+
+- name: "6009"
+  description: "6009 (45 × 75 × 16)"
+  bore: 45.0
+  outside_diameter: 75.0
+  width: 16.0
+  chamfer: 1.0
+  ball_pitch_diameter: 60.0
+  ball_diameter: 8.70
+  number_of_balls: 13
+
+- name: "6010"
+  description: "6010 (50 × 80 × 16)"
+  bore: 50.0
+  outside_diameter: 80.0
+  width: 16.0
+  chamfer: 1.0
+  ball_pitch_diameter: 65.0
+  ball_diameter: 8.70
+  number_of_balls: 14
+
+- name: "6200"
+  description: "6200 (10 × 30 × 9)"
+  bore: 10.0
+  outside_diameter: 30.0
+  width: 9.0
+  chamfer: 0.6
+  ball_pitch_diameter: 20.0
+  ball_diameter: 5.80
+  number_of_balls: 6
+
+- name: "6201"
+  description: "6201 (12 × 32 × 10)"
+  bore: 12.0
+  outside_diameter: 32.0
+  width: 10.0
+  chamfer: 0.6
+  ball_pitch_diameter: 22.0
+  ball_diameter: 5.80
+  number_of_balls: 7
+
+- name: "6202"
+  description: "6202 (15 × 35 × 11)"
+  bore: 15.0
+  outside_diameter: 35.0
+  width: 11.0
+  chamfer: 0.6
+  ball_pitch_diameter: 25.0
+  ball_diameter: 5.80
+  number_of_balls: 8
+
+- name: "6203"
+  description: "6203 (17 × 40 × 12)"
+  bore: 17.0
+  outside_diameter: 40.0
+  width: 12.0
+  chamfer: 0.6
+  ball_pitch_diameter: 28.5
+  ball_diameter: 6.67
+  number_of_balls: 8
+
+- name: "6204"
+  description: "6204 (20 × 47 × 14)"
+  bore: 20.0
+  outside_diameter: 47.0
+  width: 14.0
+  chamfer: 1.0
+  ball_pitch_diameter: 33.5
+  ball_diameter: 7.83
+  number_of_balls: 8
+
+- name: "6205"
+  description: "6205 (25 × 52 × 15)"
+  bore: 25.0
+  outside_diameter: 52.0
+  width: 15.0
+  chamfer: 1.0
+  ball_pitch_diameter: 38.5
+  ball_diameter: 7.83
+  number_of_balls: 9
+
+- name: "6206"
+  description: "6206 (30 × 62 × 16)"
+  bore: 30.0
+  outside_diameter: 62.0
+  width: 16.0
+  chamfer: 1.0
+  ball_pitch_diameter: 46.0
+  ball_diameter: 9.28
+  number_of_balls: 9
+
+- name: "6207"
+  description: "6207 (35 × 72 × 17)"
+  bore: 35.0
+  outside_diameter: 72.0
+  width: 17.0
+  chamfer: 1.1
+  ball_pitch_diameter: 53.5
+  ball_diameter: 10.73
+  number_of_balls: 9
+
+- name: "6208"
+  description: "6208 (40 × 80 × 18)"
+  bore: 40.0
+  outside_diameter: 80.0
+  width: 18.0
+  chamfer: 1.1
+  ball_pitch_diameter: 60.0
+  ball_diameter: 11.60
+  number_of_balls: 10
+
+- name: "6209"
+  description: "6209 (45 × 85 × 19)"
+  bore: 45.0
+  outside_diameter: 85.0
+  width: 19.0
+  chamfer: 1.1
+  ball_pitch_diameter: 65.0
+  ball_diameter: 11.60
+  number_of_balls: 11
+
+- name: "6210"
+  description: "6210 (50 × 90 × 20)"
+  bore: 50.0
+  outside_diameter: 90.0
+  width: 20.0
+  chamfer: 1.1
+  ball_pitch_diameter: 70.0
+  ball_diameter: 11.60
+  number_of_balls: 11
+
+- name: "6300"
+  description: "6300 (10 × 35 × 11)"
+  bore: 10.0
+  outside_diameter: 35.0
+  width: 11.0
+  chamfer: 0.6
+  ball_pitch_diameter: 22.5
+  ball_diameter: 7.25
+  number_of_balls: 6
+
+- name: "6301"
+  description: "6301 (12 × 37 × 12)"
+  bore: 12.0
+  outside_diameter: 37.0
+  width: 12.0
+  chamfer: 1.0
+  ball_pitch_diameter: 24.5
+  ball_diameter: 7.25
+  number_of_balls: 6
+
+- name: "6302"
+  description: "6302 (15 × 42 × 13)"
+  bore: 15.0
+  outside_diameter: 42.0
+  width: 13.0
+  chamfer: 1.0
+  ball_pitch_diameter: 28.5
+  ball_diameter: 7.83
+  number_of_balls: 7
+
+- name: "6303"
+  description: "6303 (17 × 47 × 14)"
+  bore: 17.0
+  outside_diameter: 47.0
+  width: 14.0
+  chamfer: 1.0
+  ball_pitch_diameter: 32.0
+  ball_diameter: 8.70
+  number_of_balls: 7
+
+- name: "6304"
+  description: "6304 (20 × 52 × 15)"
+  bore: 20.0
+  outside_diameter: 52.0
+  width: 15.0
+  chamfer: 1.1
+  ball_pitch_diameter: 36.0
+  ball_diameter: 9.28
+  number_of_balls: 7
+
+- name: "6305"
+  description: "6305 (25 × 62 × 17)"
+  bore: 25.0
+  outside_diameter: 62.0
+  width: 17.0
+  chamfer: 1.1
+  ball_pitch_diameter: 43.5
+  ball_diameter: 10.73
+  number_of_balls: 7
+
+- name: "6306"
+  description: "6306 (30 × 72 × 19)"
+  bore: 30.0
+  outside_diameter: 72.0
+  width: 19.0
+  chamfer: 1.1
+  ball_pitch_diameter: 51.0
+  ball_diameter: 12.18
+  number_of_balls: 8
+
+- name: "6307"
+  description: "6307 (35 × 80 × 21)"
+  bore: 35.0
+  outside_diameter: 80.0
+  width: 21.0
+  chamfer: 1.5
+  ball_pitch_diameter: 57.5
+  ball_diameter: 13.05
+  number_of_balls: 8
+
+- name: "6308"
+  description: "6308 (40 × 90 × 23)"
+  bore: 40.0
+  outside_diameter: 90.0
+  width: 23.0
+  chamfer: 1.5
+  ball_pitch_diameter: 65.0
+  ball_diameter: 14.50
+  number_of_balls: 8
+
+- name: "6309"
+  description: "6309 (45 × 100 × 25)"
+  bore: 45.0
+  outside_diameter: 100.0
+  width: 25.0
+  chamfer: 1.5
+  ball_pitch_diameter: 72.5
+  ball_diameter: 15.95
+  number_of_balls: 8
+
+- name: "6310"
+  description: "6310 (50 × 110 × 27)"
+  bore: 50.0
+  outside_diameter: 110.0
+  width: 27.0
+  chamfer: 2.0
+  ball_pitch_diameter: 80.0
+  ball_diameter: 17.40
+  number_of_balls: 9
+
+- name: "6800"
+  description: "6800 (10 × 19 × 5)"
+  bore: 10.0
+  outside_diameter: 19.0
+  width: 5.0
+  chamfer: 0.3
+  ball_pitch_diameter: 14.5
+  ball_diameter: 2.61
+  number_of_balls: 10
+
+- name: "6801"
+  description: "6801 (12 × 21 × 5)"
+  bore: 12.0
+  outside_diameter: 21.0
+  width: 5.0
+  chamfer: 0.3
+  ball_pitch_diameter: 16.5
+  ball_diameter: 2.61
+  number_of_balls: 12
+
+- name: "6802"
+  description: "6802 (15 × 24 × 5)"
+  bore: 15.0
+  outside_diameter: 24.0
+  width: 5.0
+  chamfer: 0.3
+  ball_pitch_diameter: 19.5
+  ball_diameter: 2.61
+  number_of_balls: 14
+
+- name: "6803"
+  description: "6803 (17 × 26 × 5)"
+  bore: 17.0
+  outside_diameter: 26.0
+  width: 5.0
+  chamfer: 0.3
+  ball_pitch_diameter: 21.5
+  ball_diameter: 2.61
+  number_of_balls: 16
+
+- name: "6804"
+  description: "6804 (20 × 32 × 7)"
+  bore: 20.0
+  outside_diameter: 32.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 26.0
+  ball_diameter: 3.48
+  number_of_balls: 14
+
+- name: "6805"
+  description: "6805 (25 × 37 × 7)"
+  bore: 25.0
+  outside_diameter: 37.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 31.0
+  ball_diameter: 3.48
+  number_of_balls: 17
+
+- name: "6806"
+  description: "6806 (30 × 42 × 7)"
+  bore: 30.0
+  outside_diameter: 42.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 36.0
+  ball_diameter: 3.48
+  number_of_balls: 20
+
+- name: "6807"
+  description: "6807 (35 × 47 × 7)"
+  bore: 35.0
+  outside_diameter: 47.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 41.0
+  ball_diameter: 3.48
+  number_of_balls: 23
+
+- name: "6808"
+  description: "6808 (40 × 52 × 7)"
+  bore: 40.0
+  outside_diameter: 52.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 46.0
+  ball_diameter: 3.48
+  number_of_balls: 25
+
+- name: "6900"
+  description: "6900 (10 × 22 × 6)"
+  bore: 10.0
+  outside_diameter: 22.0
+  width: 6.0
+  chamfer: 0.3
+  ball_pitch_diameter: 16.0
+  ball_diameter: 3.48
+  number_of_balls: 9
+
+- name: "6901"
+  description: "6901 (12 × 24 × 6)"
+  bore: 12.0
+  outside_diameter: 24.0
+  width: 6.0
+  chamfer: 0.3
+  ball_pitch_diameter: 18.0
+  ball_diameter: 3.48
+  number_of_balls: 10
+
+- name: "6902"
+  description: "6902 (15 × 28 × 7)"
+  bore: 15.0
+  outside_diameter: 28.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 21.5
+  ball_diameter: 3.77
+  number_of_balls: 11
+
+- name: "6903"
+  description: "6903 (17 × 30 × 7)"
+  bore: 17.0
+  outside_diameter: 30.0
+  width: 7.0
+  chamfer: 0.3
+  ball_pitch_diameter: 23.5
+  ball_diameter: 3.77
+  number_of_balls: 12
+
+- name: "6904"
+  description: "6904 (20 × 37 × 9)"
+  bore: 20.0
+  outside_diameter: 37.0
+  width: 9.0
+  chamfer: 0.3
+  ball_pitch_diameter: 28.5
+  ball_diameter: 4.93
+  number_of_balls: 11
+
+- name: "6905"
+  description: "6905 (25 × 42 × 9)"
+  bore: 25.0
+  outside_diameter: 42.0
+  width: 9.0
+  chamfer: 0.3
+  ball_pitch_diameter: 33.5
+  ball_diameter: 4.93
+  number_of_balls: 13
+
+- name: "6906"
+  description: "6906 (30 × 47 × 9)"
+  bore: 30.0
+  outside_diameter: 47.0
+  width: 9.0
+  chamfer: 0.3
+  ball_pitch_diameter: 38.5
+  ball_diameter: 4.93
+  number_of_balls: 15
+
+- name: "6907"
+  description: "6907 (35 × 55 × 10)"
+  bore: 35.0
+  outside_diameter: 55.0
+  width: 10.0
+  chamfer: 0.6
+  ball_pitch_diameter: 45.0
+  ball_diameter: 5.80
+  number_of_balls: 15
+
+- name: "6908"
+  description: "6908 (40 × 62 × 12)"
+  bore: 40.0
+  outside_diameter: 62.0
+  width: 12.0
+  chamfer: 0.6
+  ball_pitch_diameter: 51.0
+  ball_diameter: 6.38
+  number_of_balls: 15
