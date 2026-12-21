@@ -11,6 +11,8 @@ import (
 	"github.com/paulvollmer/solidcraft-go/commands/material"
 	"github.com/paulvollmer/solidcraft-go/commands/solid"
 	"github.com/paulvollmer/solidcraft-go/design"
+
+	solidcraftgobearings "github.com/paulvollmer/solidcraft-go-bearings"
 )
 
 type Spec struct {
@@ -74,26 +76,30 @@ func BearingGeneric(spec Spec) *design.Design {
 	part := design.NewDesign().
 		DocumentMetadataSet(document.MetadataSet{
 			Values: map[string]any{
-				"description": spec.Description,
-				"revision":    "v0.1.0",
+				"description": fmt.Sprintf("Ball Bearing %s", spec.Description),
+				"revision":    solidcraftgobearings.Version,
 			},
 		}).
 		MaterialCreate(steel).
 		MaterialCreate(nbr)
 
-		// outer ring
-	part = addRing(part, "outer-ring", spec.OutsideDiameter, outerInnerDiameter, half, spec.Width)
+	// outer ring
+	nameOuterRing := "outer-ring"
+	part = addRing(part, nameOuterRing, spec.OutsideDiameter, outerInnerDiameter, -half, spec.Width)
 
 	// inner ring
-	part = addRing(part, "inner-ring", innerOuterDiameter, spec.Bore, half, spec.Width)
-
-	// seal wing negative
-	part = addRing(part, "seal-pos", sealOuterDiameter, sealInnerDiameter, half-sealInset-sealThickness, sealThickness)
+	nameInnerRing := "inner-ring"
+	part = addRing(part, nameInnerRing, innerOuterDiameter, spec.Bore, -half, spec.Width)
 
 	// seal wing positive
-	part = addRing(part, "seal-neg", sealOuterDiameter, sealInnerDiameter, half+sealInset, sealThickness)
+	nameSealPos := "seal-pos"
+	part = addRing(part, nameSealPos, sealOuterDiameter, sealInnerDiameter, half-sealInset-sealThickness, sealThickness)
 
-	steelBodies := []string{"outer-ring", "inner-ring"}
+	// seal wing negative
+	nameSealNeg := "seal-neg"
+	part = addRing(part, nameSealNeg, sealOuterDiameter, sealInnerDiameter, -half+sealInset, sealThickness)
+
+	steelBodies := []string{nameOuterRing, nameInnerRing}
 	radius := spec.BallPitchDiameter / 2
 	for i := 0; i < spec.NumberOfBalls; i++ {
 		name := fmt.Sprintf("ball-%d", i+1)
@@ -113,7 +119,7 @@ func BearingGeneric(spec Spec) *design.Design {
 			Material: steel.Name,
 		}).
 		MaterialAssign(material.Assign{
-			Bodies:   sc.Names("seal-pos", "seal-neg"),
+			Bodies:   sc.Names(nameSealPos, nameSealNeg),
 			Material: nbr.Name,
 		})
 
