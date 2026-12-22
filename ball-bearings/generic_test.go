@@ -36,7 +36,7 @@ func TestBuildGeneric(t *testing.T) {
 	})
 
 	t.Run("without balls", func(t *testing.T) {
-		genericBearing := ballbearings.BearingGeneric(spec, ballbearings.WithBalls(false))
+		genericBearing := ballbearings.BearingGeneric(spec, ballbearings.WithBalls(false), ballbearings.WithChamfer(false))
 
 		err := design.Build(genericBearing, "./generic-without-balls.sc")
 		if err != nil {
