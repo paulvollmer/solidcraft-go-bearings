@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Spec<name>()` returns the catalog dimensions for that designation as a copy. `Bearing<name>` builds from that spec. Another assembly can read `Spec6908().Bore`, `OutsideDiameter`, or `Width` without rebuilding the part.
+
 ### Changed
 
 - The catalog package directory is `ballbearings`. Import `github.com/paulvollmer/solidcraft-go-bearings/ballbearings`.

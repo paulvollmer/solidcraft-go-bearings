@@ -16,6 +16,7 @@ import (
 )
 
 type Spec struct {
+	// Description of the bearing specification
 	Description string
 
 	// Bore in mm
@@ -36,6 +37,7 @@ type Spec struct {
 	// BallDiameter in mm
 	BallDiameter float64
 
+	// NumberOfBalls of the bearing
 	NumberOfBalls int
 }
 

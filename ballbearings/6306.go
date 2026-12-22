@@ -4,8 +4,22 @@ package ballbearings
 
 import "github.com/paulvollmer/solidcraft-go/design"
 
-func Bearing6306(opts ...Option) *design.Design {
-	spec := Spec{
+// Spec6306 returns the catalog dimensions for bearing 6306.
+//
+//	Spec{
+//		Description:       "6306",
+//		Bore:              30.0,
+//		OutsideDiameter:   72.0,
+//		Width:             19.0,
+//		Chamfer:           1.1,
+//		BallPitchDiameter: 51.0,
+//		BallDiameter:      12.18,
+//		NumberOfBalls:     8,
+//	}
+//
+// The returned value is a copy. Changing it does not change Bearing6306.
+func Spec6306() Spec {
+	return Spec{
 		Description:       "6306",
 		Bore:              30.0,
 		OutsideDiameter:   72.0,
@@ -15,6 +29,8 @@ func Bearing6306(opts ...Option) *design.Design {
 		BallDiameter:      12.18,
 		NumberOfBalls:     8,
 	}
+}
 
-	return BearingGeneric(spec, opts...)
+func Bearing6306(opts ...Option) *design.Design {
+	return BearingGeneric(Spec6306(), opts...)
 }

@@ -58,6 +58,14 @@ part := ballbearings.BearingGeneric(ballbearings.Spec{
 
 The function name is `Bearing` plus the designation: `625` is `Bearing625`, `6204` is `Bearing6204`.
 
+`Spec` plus the designation returns those catalog dimensions as a copy. Another assembly reads bore, outside diameter, or width from that value, then builds the part with `Bearing`:
+
+```go
+width := ballbearings.Spec6908().Width
+bore := ballbearings.Spec6908().Bore
+bearing := ballbearings.Bearing6908()
+```
+
 ## Model
 
 Rings and balls use `metals.Steel1045`. Both seals use `polymers.RubberNbr`. The document revision is `solidcraftgobearings.Version` (`v0.1.0`).
@@ -74,7 +82,7 @@ Bore, outside diameter, width, and chamfer follow the ISO 15 / JIS B 1512 sizes 
 
 | Field | Unit | Meaning |
 | --- | --- | --- |
-| `name` | | Designation. Becomes the file `ballbearings/<name>.go` and the function `Bearing<name>`. |
+| `name` | | Designation. Becomes the file `ballbearings/<name>.go`, `Spec<name>`, and `Bearing<name>`. |
 | `description` | | Label such as `625 (5 × 16 × 5)`. The generated function stores `name` in `Spec.Description`. |
 | `bore` | mm | Shaft diameter, `d`. |
 | `outside_diameter` | mm | Outside diameter, `D`. |

@@ -22,6 +22,18 @@ package ballbearings
 import "github.com/paulvollmer/solidcraft-go/design"
 
 // Spec%s returns the catalog dimensions for bearing %s.
+//
+//	Spec{
+//		Description:       "%s",
+//		Bore:              %s,
+//		OutsideDiameter:   %s,
+//		Width:             %s,
+//		Chamfer:           %s,
+//		BallPitchDiameter: %s,
+//		BallDiameter:      %s,
+//		NumberOfBalls:     %s,
+//	}
+//
 // The returned value is a copy. Changing it does not change Bearing%s.
 func Spec%s() Spec {
 	return Spec{
@@ -115,6 +127,14 @@ func run() error {
 			fileTemplate,
 			variant.name,
 			variant.name,
+			variant.name,
+			variant.bore,
+			variant.outsideDiameter,
+			variant.width,
+			variant.chamfer,
+			variant.ballPitchDiameter,
+			variant.ballDiameter,
+			variant.numberOfBalls,
 			variant.name,
 			variant.name,
 			variant.name,
