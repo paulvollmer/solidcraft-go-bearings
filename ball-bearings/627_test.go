@@ -12,15 +12,31 @@ import (
 )
 
 func TestBuild627(t *testing.T) {
-	bearing := ballbearings.Bearing627()
+	t.Run("with balls", func(t *testing.T) {
+		bearing := ballbearings.Bearing627(ballbearings.WithBalls(true))
 
-	err := design.Build(bearing, "./test-627.sc")
-	if err != nil {
-		t.Errorf("failed to build Bearing627 %v", err)
-	}
+		err := design.Build(bearing, "./627.sc")
+		if err != nil {
+			t.Errorf("failed to build Bearing627 %v", err)
+		}
 
-	err = sc.Render(bearing, "./test-627.png", &sc.RenderOptions{Width: 960, Height: 600})
-	if err != nil {
-		t.Errorf("failed to render Bearing627 %v", err)
-	}
+		err = sc.Render(bearing, "./627.png", &sc.RenderOptions{Width: 960, Height: 600})
+		if err != nil {
+			t.Errorf("failed to render Bearing627 %v", err)
+		}
+	})
+
+	t.Run("without balls", func(t *testing.T) {
+		bearing := ballbearings.Bearing627(ballbearings.WithBalls(false))
+
+		err := design.Build(bearing, "./627-without-balls.sc")
+		if err != nil {
+			t.Errorf("failed to build Bearing627 %v", err)
+		}
+
+		err = sc.Render(bearing, "./627-without-balls.png", &sc.RenderOptions{Width: 960, Height: 600})
+		if err != nil {
+			t.Errorf("failed to render Bearing627 %v", err)
+		}
+	})
 }
