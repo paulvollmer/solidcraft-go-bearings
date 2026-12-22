@@ -2,7 +2,7 @@
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/paulvollmer/solidcraft-go-bearings.svg)](https://pkg.go.dev/github.com/paulvollmer/solidcraft-go-bearings)
 
-Deep-groove ball bearings for [`solidcraft-go`](https://github.com/paulvollmer/solidcraft-go). Each catalog designation is one function that returns a [`*design.Design`](https://pkg.go.dev/github.com/paulvollmer/solidcraft-go/design): an inner ring, an outer ring, a set of balls, and a rubber seal on each face.
+Deep-groove ball bearings for [`solidcraft-go`](https://github.com/paulvollmer/solidcraft-go). Each catalog designation is one function that returns a [`*design.Design`](https://pkg.go.dev/github.com/paulvollmer/solidcraft-go/design): an inner ring, an outer ring, and a rubber seal on each face. Balls are omitted unless `WithBalls(true)` is passed to `BearingGeneric`.
 
 Sizes are millimetres. The bearing axis is Z.
 
@@ -41,7 +41,7 @@ func main() {
 }
 ```
 
-A size that is not in the catalog uses `BearingGeneric` with a `Spec`. Dimensions are millimetres. `NumberOfBalls` is the count of balls placed on `BallPitchDiameter`.
+A size that is not in the catalog uses `BearingGeneric` with a `Spec`. Dimensions are millimetres. `NumberOfBalls` is the count of balls placed on `BallPitchDiameter` when balls are enabled. `WithBalls(true)` adds the spheres. Without that option the rings and seals are built alone.
 
 ```go
 part := ballbearings.BearingGeneric(ballbearings.Spec{
@@ -53,7 +53,7 @@ part := ballbearings.BearingGeneric(ballbearings.Spec{
 	BallPitchDiameter: 15,
 	BallDiameter:      4.06,
 	NumberOfBalls:     7,
-})
+}, ballbearings.WithBalls(true))
 ```
 
 The function name is `Bearing` plus the designation: `625` is `Bearing625`, `6204` is `Bearing6204`.
@@ -62,9 +62,9 @@ The function name is `Bearing` plus the designation: `625` is `Bearing625`, `620
 
 Rings and balls use `metals.Steel1045`. Both seals use `polymers.RubberNbr`. The document revision is `solidcraftgobearings.Version` (`v0.1.0`).
 
-Ball centres lie on `BallPitchDiameter`, in the mid-plane. Ring lands are derived from `(Bore + OutsideDiameter) / 2` and leave 0.15 mm of radial gap to the balls, so the plain tubes do not cut the spheres. That gap is not the bearing's internal clearance. Each seal is a 0.4 mm disc, set 0.3 mm in from the face, with 0.15 mm of radial gap to the lands.
+With `WithBalls(true)`, ball centres lie on `BallPitchDiameter`, in the mid-plane. Ring lands are derived from `(Bore + OutsideDiameter) / 2` and leave 0.15 mm of radial gap to the balls, so the plain tubes do not cut the spheres. That gap is not the bearing's internal clearance. The lands are sized the same way when the balls are omitted. Each seal is a 0.4 mm disc, set 0.3 mm in from the face, with 0.15 mm of radial gap to the lands.
 
-`Chamfer` is stored on `Spec` and written into every generated constructor. The solid does not cut that chamfer.
+`Chamfer` is a 45 degree bevel on all four circular edges of the inner ring and the outer ring. The seals stay sharp. `WithChamfer(false)` leaves those edges square. The bevel stays on when the option is omitted.
 
 Bore, outside diameter, width, and chamfer follow the ISO 15 / JIS B 1512 sizes used by the [Orinovate ball-bearing generator](https://quote.orinovate.com/library/en/3d/bearing). Ball pitch diameter is `(D + d) / 2`. Ball diameter is `min(0.29 × (D − d), 0.75 × B)`, and the ball count is `max(3, floor(π × Dpw / (1.6 × Dw)))`. Those two values are estimates for a visual model. A real bearing of the same number can use a different ball size and count.
 
@@ -79,7 +79,7 @@ Bore, outside diameter, width, and chamfer follow the ISO 15 / JIS B 1512 sizes 
 | `bore` | mm | Shaft diameter, `d`. |
 | `outside_diameter` | mm | Outside diameter, `D`. |
 | `width` | mm | Width, `B`. |
-| `chamfer` | mm | Corner radius `r` from the catalog. Recorded, not cut. |
+| `chamfer` | mm | Corner size `r`. A 45 degree bevel on both rings. |
 | `ball_pitch_diameter` | mm | Diameter of the circle through the ball centres. |
 | `ball_diameter` | mm | Estimated ball diameter. |
 | `number_of_balls` | | Estimated ball count. |

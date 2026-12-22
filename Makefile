@@ -14,4 +14,4 @@ test:
 clear:
 	@ rm -f internal/gen/gen
 	@ find ball-bearings -name '*.go' ! -name 'generic.go' -delete
-	@ find ball-bearings -name '*_test.go' ! -name 'generic_test.go' -delete
+	@ find ball-bearings -name '*_test.go' ! -name 'generic_test.go' ! -name 'options_test.go' -delete
