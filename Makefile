@@ -8,7 +8,7 @@ gen: build-internal-gen
 
 .PHONY: test
 test:
-	@ go test ./...
+	@ go test -count=1 ./...
 
 .PHONY: publish-test-artifacts
 publish-test-artifacts:

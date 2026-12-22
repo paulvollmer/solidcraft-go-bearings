@@ -1,6 +1,6 @@
 # make test
 
-Screenshots written by `make test` (`go test ./...`).
+Screenshots written by `make test` (`go test -count=1 ./...`).
 
 ## 604 without balls
 

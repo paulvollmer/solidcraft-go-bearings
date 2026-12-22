@@ -180,7 +180,7 @@ func header(repo, pr, sha string) string {
 	if sha != "" {
 		fmt.Fprintf(&b, "Commit: `%s`\n\n", sha)
 	}
-	b.WriteString("Screenshots written by `make test` (`go test ./...`).\n\n")
+	b.WriteString("Screenshots written by `make test` (`go test -count=1 ./...`).\n\n")
 	return b.String()
 }
 
