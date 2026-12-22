@@ -26,8 +26,8 @@ func TestBuild629(t *testing.T) {
 		}
 	})
 
-	t.Run("without balls", func(t *testing.T) {
-		bearing := ballbearings.Bearing629(ballbearings.WithBalls(false))
+	t.Run("without balls without chamfer", func(t *testing.T) {
+		bearing := ballbearings.Bearing629(ballbearings.WithBalls(false), ballbearings.WithChamfer(false))
 
 		err := design.Build(bearing, "./629-without-balls.sc")
 		if err != nil {
