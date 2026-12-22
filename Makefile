@@ -12,7 +12,7 @@ test:
 
 .PHONY: publish-test-artifacts
 publish-test-artifacts:
-	@ go run ./scripts
+	@ go run ./internal/ci-report
 
 .PHONY: clear
 clear:
