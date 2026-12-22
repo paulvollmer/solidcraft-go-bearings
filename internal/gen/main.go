@@ -45,9 +45,8 @@ import (
 	"testing"
 
 	sc "github.com/paulvollmer/solidcraft-go"
+	"github.com/paulvollmer/solidcraft-go-bearings/ballbearings"
 	"github.com/paulvollmer/solidcraft-go/design"
-
-	ballbearings "github.com/paulvollmer/solidcraft-go-bearings/ball-bearings"
 )
 
 func TestBuild%s(t *testing.T) {
@@ -95,7 +94,7 @@ func run() error {
 	}
 
 	specsPath := filepath.Join(root, "internal", "gen", "specs.yaml")
-	outDir := filepath.Join(root, "ball-bearings")
+	outDir := filepath.Join(root, "ballbearings")
 
 	data, err := os.ReadFile(specsPath)
 	if err != nil {
