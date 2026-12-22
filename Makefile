@@ -10,6 +10,10 @@ gen: build-internal-gen
 test:
 	@ go test ./...
 
+.PHONY: publish-test-artifacts
+publish-test-artifacts:
+	@ go run ./scripts
+
 .PHONY: clear
 clear:
 	@ rm -f internal/gen/gen
