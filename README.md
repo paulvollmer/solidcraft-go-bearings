@@ -106,7 +106,7 @@ That builds `internal/gen` and rewrites one constructor and one test per catalog
 
 `make clear` deletes the `internal/gen/gen` binary, every generated constructor, and every generated test. `generic.go` and `generic_test.go` stay.
 
-`make test` runs `go test ./...`. Each variant test builds `ball-bearings/test-<name>.sc` and renders `ball-bearings/test-<name>.png`. The generic test writes `generic.sc` and `generic.png`. Those tests need `solidcraft-cli`.
+`make test` runs `go test -count=1 ./...`. Each variant test builds `ball-bearings/<name>.sc` and `ball-bearings/<name>-without-balls.sc`, and renders the matching `.png` files. The generic test writes `generic.sc`, `generic-without-balls.sc`, and the matching `.png` files. Those tests need `solidcraft-cli`. On a pull request, CI writes `report.md`, references each `.png` from that report, and attaches the file.
 
 ## Add a bearing
 
