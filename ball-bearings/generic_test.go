@@ -20,15 +20,32 @@ func TestBuildGeneric(t *testing.T) {
 		BallDiameter:      3.19,
 		NumberOfBalls:     6,
 	}
-	genericBearing := ballbearings.BearingGeneric(spec)
 
-	err := design.Build(genericBearing, "./generic.sc")
-	if err != nil {
-		t.Errorf("failed to build BearingGeneric %v", err)
-	}
+	t.Run("with balls", func(t *testing.T) {
+		genericBearing := ballbearings.BearingGeneric(spec, ballbearings.WithBalls(true))
 
-	err = sc.Render(genericBearing, "./generic.png", &sc.RenderOptions{Width: 960, Height: 600})
-	if err != nil {
-		t.Errorf("failed to render BearingGeneric %v", err)
-	}
+		err := design.Build(genericBearing, "./generic.sc")
+		if err != nil {
+			t.Errorf("failed to build BearingGeneric %v", err)
+		}
+
+		err = sc.Render(genericBearing, "./generic.png", &sc.RenderOptions{Width: 960, Height: 600})
+		if err != nil {
+			t.Errorf("failed to render BearingGeneric %v", err)
+		}
+	})
+
+	t.Run("without balls", func(t *testing.T) {
+		genericBearing := ballbearings.BearingGeneric(spec, ballbearings.WithBalls(false))
+
+		err := design.Build(genericBearing, "./generic-without-balls.sc")
+		if err != nil {
+			t.Errorf("failed to build BearingGeneric %v", err)
+		}
+
+		err = sc.Render(genericBearing, "./generic-without-balls.png", &sc.RenderOptions{Width: 960, Height: 600})
+		if err != nil {
+			t.Errorf("failed to render BearingGeneric %v", err)
+		}
+	})
 }

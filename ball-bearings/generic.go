@@ -39,7 +39,12 @@ type Spec struct {
 	NumberOfBalls int
 }
 
-func BearingGeneric(spec Spec) *design.Design {
+func BearingGeneric(spec Spec, opts ...Option) *design.Design {
+	cfg := options{}
+	for _, opt := range opts {
+		opt(&cfg)
+	}
+
 	steel := metals.Steel1045()
 	nbr := polymers.RubberNbr()
 
@@ -100,17 +105,19 @@ func BearingGeneric(spec Spec) *design.Design {
 	part = addRing(part, nameSealNeg, sealOuterDiameter, sealInnerDiameter, -half+sealInset, sealThickness)
 
 	steelBodies := []string{nameOuterRing, nameInnerRing}
-	radius := spec.BallPitchDiameter / 2
-	for i := 0; i < spec.NumberOfBalls; i++ {
-		name := fmt.Sprintf("ball-%d", i+1)
-		angle := 2 * math.Pi * float64(i) / float64(spec.NumberOfBalls)
-		part = part.SolidSphere(solid.Sphere{
-			Name:     name,
-			BodyName: name,
-			Center:   sc.Pt3MM(radius*math.Cos(angle), radius*math.Sin(angle), 0),
-			Diameter: sc.MM(spec.BallDiameter),
-		})
-		steelBodies = append(steelBodies, name)
+	if cfg.balls {
+		radius := spec.BallPitchDiameter / 2
+		for i := 0; i < spec.NumberOfBalls; i++ {
+			name := fmt.Sprintf("ball-%d", i+1)
+			angle := 2 * math.Pi * float64(i) / float64(spec.NumberOfBalls)
+			part = part.SolidSphere(solid.Sphere{
+				Name:     name,
+				BodyName: name,
+				Center:   sc.Pt3MM(radius*math.Cos(angle), radius*math.Sin(angle), 0),
+				Diameter: sc.MM(spec.BallDiameter),
+			})
+			steelBodies = append(steelBodies, name)
+		}
 	}
 
 	part.
