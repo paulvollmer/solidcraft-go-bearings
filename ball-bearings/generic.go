@@ -27,7 +27,7 @@ type Spec struct {
 	// Width in mm
 	Width float64
 
-	// Chamfer in mm
+	// Chamfer in mm. A 45 degree bevel on both faces of the inner and outer rings.
 	Chamfer float64
 
 	// BallPitchDiameter in mm
@@ -40,10 +40,7 @@ type Spec struct {
 }
 
 func BearingGeneric(spec Spec, opts ...Option) *design.Design {
-	cfg := options{}
-	for _, opt := range opts {
-		opt(&cfg)
-	}
+	cfg := newOptions(opts...)
 
 	steel := metals.Steel1045()
 	nbr := polymers.RubberNbr()
@@ -88,21 +85,26 @@ func BearingGeneric(spec Spec, opts ...Option) *design.Design {
 		MaterialCreate(steel).
 		MaterialCreate(nbr)
 
+	ringChamfer := 0.0
+	if cfg.chamfer {
+		ringChamfer = spec.Chamfer
+	}
+
 	// outer ring
 	nameOuterRing := "outer-ring"
-	part = addRing(part, nameOuterRing, spec.OutsideDiameter, outerInnerDiameter, -half, spec.Width)
+	part = addRing(part, nameOuterRing, spec.OutsideDiameter, outerInnerDiameter, -half, spec.Width, ringChamfer)
 
 	// inner ring
 	nameInnerRing := "inner-ring"
-	part = addRing(part, nameInnerRing, innerOuterDiameter, spec.Bore, -half, spec.Width)
+	part = addRing(part, nameInnerRing, innerOuterDiameter, spec.Bore, -half, spec.Width, ringChamfer)
 
 	// seal wing positive
 	nameSealPos := "seal-pos"
-	part = addRing(part, nameSealPos, sealOuterDiameter, sealInnerDiameter, half-sealInset-sealThickness, sealThickness)
+	part = addRing(part, nameSealPos, sealOuterDiameter, sealInnerDiameter, half-sealInset-sealThickness, sealThickness, 0)
 
 	// seal wing negative
 	nameSealNeg := "seal-neg"
-	part = addRing(part, nameSealNeg, sealOuterDiameter, sealInnerDiameter, -half+sealInset, sealThickness)
+	part = addRing(part, nameSealNeg, sealOuterDiameter, sealInnerDiameter, -half+sealInset, sealThickness, 0)
 
 	steelBodies := []string{nameOuterRing, nameInnerRing}
 	if cfg.balls {
@@ -134,10 +136,11 @@ func BearingGeneric(spec Spec, opts ...Option) *design.Design {
 }
 
 // addRing makes a tube along Z. The bore cutter runs past both faces and
-// cuts only this body.
-func addRing(part *design.Design, body string, od, id, z, height float64) *design.Design {
+// cuts only this body. A positive chamfer bevels all four circular edges.
+func addRing(part *design.Design, body string, od, id, z, height, chamfer float64) *design.Design {
 	const over = 0.2
-	return part.
+
+	part = part.
 		SolidCylinder(solid.Cylinder{
 			Name:     body + "-stock",
 			BodyName: body,
@@ -153,4 +156,31 @@ func addRing(part *design.Design, body string, od, id, z, height float64) *desig
 			Operation: solid.OperationCut,
 			Targets:   sc.Names(body),
 		})
+
+	if chamfer <= 0 {
+		return part
+	}
+
+	return part.SolidChamfer(solid.Chamfer{
+		Name:     body + "-chamfer",
+		Body:     body,
+		Distance: sc.MM(chamfer),
+		Edges:    ringEdges(od, id, z, height),
+	})
+}
+
+// ringEdges picks one point on each circular edge, off the cylinder seam.
+func ringEdges(od, id, z, height float64) []sc.Edge {
+	const ang = math.Pi / 4
+	c, s := math.Cos(ang), math.Sin(ang)
+	at := func(diameter, zz float64) sc.Edge {
+		r := diameter / 2
+		return sc.Pt3MM(r*c, r*s, zz)
+	}
+	return []sc.Edge{
+		at(od, z),
+		at(od, z+height),
+		at(id, z),
+		at(id, z+height),
+	}
 }
