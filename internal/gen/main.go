@@ -54,12 +54,12 @@ func TestBuild%s(t *testing.T) {
 	t.Run("with balls", func(t *testing.T) {
 		bearing := ballbearings.Bearing%s(ballbearings.WithBalls(true))
 
-		err := design.Build(bearing, "./test-%s.sc")
+		err := design.Build(bearing, "./%s.sc")
 		if err != nil {
 			t.Errorf("failed to build Bearing%s %%v", err)
 		}
 
-		err = sc.Render(bearing, "./test-%s.png", &sc.RenderOptions{Width: 960, Height: 600})
+		err = sc.Render(bearing, "./%s.png", &sc.RenderOptions{Width: 960, Height: 600})
 		if err != nil {
 			t.Errorf("failed to render Bearing%s %%v", err)
 		}
@@ -68,12 +68,12 @@ func TestBuild%s(t *testing.T) {
 	t.Run("without balls", func(t *testing.T) {
 		bearing := ballbearings.Bearing%s(ballbearings.WithBalls(false))
 
-		err := design.Build(bearing, "./test-%s-without-balls.sc")
+		err := design.Build(bearing, "./%s-without-balls.sc")
 		if err != nil {
 			t.Errorf("failed to build Bearing%s %%v", err)
 		}
 
-		err = sc.Render(bearing, "./test-%s-without-balls.png", &sc.RenderOptions{Width: 960, Height: 600})
+		err = sc.Render(bearing, "./%s-without-balls.png", &sc.RenderOptions{Width: 960, Height: 600})
 		if err != nil {
 			t.Errorf("failed to render Bearing%s %%v", err)
 		}
