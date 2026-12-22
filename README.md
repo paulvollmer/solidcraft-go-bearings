@@ -6,7 +6,7 @@ Deep-groove ball bearings for [`solidcraft-go`](https://github.com/paulvollmer/s
 
 Sizes are millimetres. The bearing axis is Z.
 
-![](./ball-bearings/generic.png)
+![](./ballbearings/generic.png)
 
 ## Requirements
 
@@ -29,7 +29,7 @@ package main
 import (
 	"log"
 
-	"github.com/paulvollmer/solidcraft-go-bearings/ball-bearings"
+	"github.com/paulvollmer/solidcraft-go-bearings/ballbearings"
 	"github.com/paulvollmer/solidcraft-go/design"
 )
 
@@ -58,6 +58,14 @@ part := ballbearings.BearingGeneric(ballbearings.Spec{
 
 The function name is `Bearing` plus the designation: `625` is `Bearing625`, `6204` is `Bearing6204`.
 
+`Spec` plus the designation returns those catalog dimensions as a copy. Another assembly reads bore, outside diameter, or width from that value, then builds the part with `Bearing`:
+
+```go
+width := ballbearings.Spec6908().Width
+bore := ballbearings.Spec6908().Bore
+bearing := ballbearings.Bearing6908()
+```
+
 ## Model
 
 Rings and balls use `metals.Steel1045`. Both seals use `polymers.RubberNbr`. The document revision is `solidcraftgobearings.Version` (`v0.1.0`).
@@ -74,7 +82,7 @@ Bore, outside diameter, width, and chamfer follow the ISO 15 / JIS B 1512 sizes 
 
 | Field | Unit | Meaning |
 | --- | --- | --- |
-| `name` | | Designation. Becomes the file `ball-bearings/<name>.go` and the function `Bearing<name>`. |
+| `name` | | Designation. Becomes the file `ballbearings/<name>.go`, `Spec<name>`, and `Bearing<name>`. |
 | `description` | | Label such as `625 (5 × 16 × 5)`. The generated function stores `name` in `Spec.Description`. |
 | `bore` | mm | Shaft diameter, `d`. |
 | `outside_diameter` | mm | Outside diameter, `D`. |
@@ -89,10 +97,10 @@ Bore, outside diameter, width, and chamfer follow the ISO 15 / JIS B 1512 sizes 
 ```
 internal/gen/specs.yaml      catalog
 internal/gen/main.go         generator
-ball-bearings/<name>.go      generated constructor; do not edit
-ball-bearings/<name>_test.go
-ball-bearings/generic.go     shared model; edit this
-ball-bearings/generic_test.go
+ballbearings/<name>.go      generated constructor; do not edit
+ballbearings/<name>_test.go
+ballbearings/generic.go     shared model; edit this
+ballbearings/generic_test.go
 version.go                   module version written into document metadata
 ```
 
@@ -106,13 +114,13 @@ That builds `internal/gen` and rewrites one constructor and one test per catalog
 
 `make clear` deletes the `internal/gen/gen` binary, every generated constructor, and every generated test. `generic.go` and `generic_test.go` stay.
 
-`make test` runs `go test -count=1 ./...`. Each variant test builds `ball-bearings/<name>.sc` and `ball-bearings/<name>-without-balls.sc`, and renders the matching `.png` files. The generic test writes `generic.sc`, `generic-without-balls.sc`, and the matching `.png` files. Those tests need `solidcraft-cli`. On a pull request, CI writes `report.md`, references each `.png` from that report, and attaches the file.
+`make test` runs `go test -count=1 ./...`. Each variant test builds `ballbearings/<name>.sc` and `ballbearings/<name>-without-balls.sc`, and renders the matching `.png` files. The generic test writes `generic.sc`, `generic-without-balls.sc`, and the matching `.png` files. Those tests need `solidcraft-cli`. On a pull request, CI writes `report.md`, references each `.png` from that report, and attaches the file.
 
 ## Add a bearing
 
 1. Add an entry to `internal/gen/specs.yaml`. `name` must be a safe file name and unique in the file. Fill every numeric field.
 2. Run `make gen`.
-3. Commit the spec together with `ball-bearings/<name>.go` and `ball-bearings/<name>_test.go`.
+3. Commit the spec together with `ballbearings/<name>.go` and `ballbearings/<name>_test.go`.
 
 ## Inventory
 

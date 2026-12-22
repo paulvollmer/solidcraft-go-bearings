@@ -42,9 +42,9 @@ func TestSortedKeys(t *testing.T) {
 
 func TestImageSection(t *testing.T) {
 	root := t.TempDir()
-	path := filepath.Join(root, "ball-bearings", "604-without-balls.png")
+	path := filepath.Join(root, "ballbearings", "604-without-balls.png")
 	got := imageSection(root, path)
-	want := "## 604 without balls\n\n![604 without balls](./ball-bearings/604-without-balls.png)\n"
+	want := "## 604 without balls\n\n![604 without balls](./ballbearings/604-without-balls.png)\n"
 	if got != want {
 		t.Fatalf("imageSection() = %q, want %q", got, want)
 	}
@@ -53,9 +53,9 @@ func TestImageSection(t *testing.T) {
 func TestBuildPartsSplitsOnImageCount(t *testing.T) {
 	root := "/repo"
 	groups := map[string][]string{
-		"1": {root + "/ball-bearings/1-without-balls.png", root + "/ball-bearings/1.png"},
-		"2": {root + "/ball-bearings/2.png", root + "/ball-bearings/2-without-balls.png"},
-		"3": {root + "/ball-bearings/3.png"},
+		"1": {root + "/ballbearings/1-without-balls.png", root + "/ballbearings/1.png"},
+		"2": {root + "/ballbearings/2.png", root + "/ballbearings/2-without-balls.png"},
+		"3": {root + "/ballbearings/3.png"},
 	}
 	// Two images fill a part, so the third bearing starts the next one.
 	parts := buildParts(groups, root, 2)

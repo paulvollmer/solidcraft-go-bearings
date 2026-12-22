@@ -17,5 +17,5 @@ publish-test-artifacts:
 .PHONY: clear
 clear:
 	@ rm -f internal/gen/gen
-	@ find ball-bearings -name '*.go' ! -name 'generic.go' -delete
-	@ find ball-bearings -name '*_test.go' ! -name 'generic_test.go' ! -name 'options_test.go' -delete
+	@ find ballbearings -name '*.go' ! -name 'generic.go' -delete
+	@ find ballbearings -name '*_test.go' ! -name 'generic_test.go' ! -name 'options_test.go' -delete
