@@ -1,7 +1,6 @@
 package main
 
 import (
-	"os"
 	"path/filepath"
 	"testing"
 )
@@ -41,13 +40,6 @@ func TestSortedKeys(t *testing.T) {
 	}
 }
 
-func TestEncodeBytesWrapsEvery76Chars(t *testing.T) {
-	got := encodeBytes([]byte("hi"))
-	if got != "aGk=\n" {
-		t.Fatalf("encodeBytes() = %q", got)
-	}
-}
-
 func TestImageSection(t *testing.T) {
 	root := t.TempDir()
 	path := filepath.Join(root, "ball-bearings", "604-without-balls.png")
@@ -58,23 +50,15 @@ func TestImageSection(t *testing.T) {
 	}
 }
 
-func TestBuildPartsSplitsOnBodySize(t *testing.T) {
-	dir := t.TempDir()
-	write := func(name, contents string) string {
-		path := filepath.Join(dir, name)
-		if err := os.WriteFile(path, []byte(contents), 0o644); err != nil {
-			t.Fatal(err)
-		}
-		return path
-	}
+func TestBuildPartsSplitsOnImageCount(t *testing.T) {
+	root := "/repo"
 	groups := map[string][]string{
-		"1": {write("1.sc", "aaaaaaaa")},
-		"2": {write("2.sc", "bbbbbbbb")},
-		"3": {write("3.sc", "cccccccc")},
+		"1": {root + "/ball-bearings/1-without-balls.png", root + "/ball-bearings/1.png"},
+		"2": {root + "/ball-bearings/2.png", root + "/ball-bearings/2-without-balls.png"},
+		"3": {root + "/ball-bearings/3.png"},
 	}
-	headerText := "h\n"
-	// Each section is larger than 40 bytes, so a 80-byte cap keeps one bearing per artifact.
-	parts := buildParts(groups, dir, headerText, 80, 40)
+	// Two images fill a part, so the third bearing starts the next one.
+	parts := buildParts(groups, root, 2)
 	if len(parts) != 3 {
 		t.Fatalf("got %d parts, want 3: %#v", len(parts), parts)
 	}

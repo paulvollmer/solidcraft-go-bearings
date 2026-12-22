@@ -10,15 +10,10 @@
 //
 //	![604](./ball-bearings/604.png)
 //
-// SC files are zip archives. The attachment API accepts images and videos, so
-// each SC file is stored as base64 in the published report. Bodies stay under
-// 1.1 MB and each artifact has at most 40 images. The attachment limit is 50.
+// Each artifact has at most 40 images. The attachment limit is 50.
 package main
 
 import (
-	"crypto/sha256"
-	"encoding/base64"
-	"encoding/hex"
 	"flag"
 	"fmt"
 	"os"
@@ -32,9 +27,7 @@ import (
 )
 
 const (
-	maxBodyBytes      = 1_100_000
 	maxPNGPerArtifact = 40
-	absoluteBodyLimit = 1_500_000
 	publishAttempts   = 4
 )
 
@@ -73,11 +66,10 @@ func main() {
 	defer os.RemoveAll(mdDir)
 
 	headerText := header(repo, pr, sha)
-	parts := buildParts(groups, root, headerText, maxBodyBytes, maxPNGPerArtifact)
-	fileCount, pngCount := countFiles(groups)
+	parts := buildParts(groups, root, maxPNGPerArtifact)
+	pngCount := countPNGs(groups)
 	fmt.Printf("wrote %s\n", filepath.Join(root, "report.md"))
-	fmt.Printf("%d files (%d png, %d sc), %d bearings, %d artifacts\n",
-		fileCount, pngCount, fileCount-pngCount, len(groups), len(parts))
+	fmt.Printf("%d png, %d bearings, %d artifacts\n", pngCount, len(groups), len(parts))
 
 	for i, keys := range parts {
 		body, attachments, err := writePart(root, mdDir, i+1, keys, groups, headerText)
@@ -132,14 +124,14 @@ func collect(dir string) (map[string][]string, error) {
 			continue
 		}
 		name := entry.Name()
-		if filepath.Ext(name) != ".png" && filepath.Ext(name) != ".sc" {
+		if filepath.Ext(name) != ".png" {
 			continue
 		}
 		key := bearingKey(name)
 		groups[key] = append(groups[key], filepath.Join(dir, name))
 	}
 	if len(groups) == 0 {
-		return nil, fmt.Errorf("no .png or .sc files in %s; run make test first", dir)
+		return nil, fmt.Errorf("no .png files in %s; run make test first", dir)
 	}
 	for key, paths := range groups {
 		sort.Slice(paths, func(i, j int) bool {
@@ -159,16 +151,12 @@ func bearingKey(name string) string {
 	return strings.TrimSuffix(name, filepath.Ext(name))
 }
 
-func countFiles(groups map[string][]string) (files, pngs int) {
+func countPNGs(groups map[string][]string) int {
+	n := 0
 	for _, paths := range groups {
-		files += len(paths)
-		for _, path := range paths {
-			if filepath.Ext(path) == ".png" {
-				pngs++
-			}
-		}
+		n += len(paths)
 	}
-	return files, pngs
+	return n
 }
 
 func header(repo, pr, sha string) string {
@@ -199,33 +187,23 @@ func writeReport(root string, groups map[string][]string) error {
 	return os.WriteFile(filepath.Join(root, "report.md"), []byte(b.String()), 0o644)
 }
 
-func buildParts(groups map[string][]string, root, headerText string, maxBody, maxPNG int) [][]string {
+func buildParts(groups map[string][]string, root string, maxPNG int) [][]string {
 	var parts [][]string
 	var current []string
-	size := len(headerText)
 	pngs := 0
 	flush := func() {
 		if len(current) > 0 {
 			parts = append(parts, current)
 		}
 		current = nil
-		size = len(headerText)
 		pngs = 0
 	}
 	for _, key := range sortedKeys(groups) {
-		blob := strings.Join(sections(root, groups[key]), "\n")
-		nbytes := len(blob) + 32
-		images := 0
-		for _, path := range groups[key] {
-			if filepath.Ext(path) == ".png" {
-				images++
-			}
-		}
-		if len(current) > 0 && (size+nbytes > maxBody || pngs+images > maxPNG) {
+		images := len(sections(root, groups[key]))
+		if len(current) > 0 && pngs+images > maxPNG {
 			flush()
 		}
 		current = append(current, key)
-		size += nbytes
 		pngs += images
 	}
 	flush()
@@ -257,11 +235,10 @@ func sortedKeys(groups map[string][]string) []string {
 func sections(root string, paths []string) []string {
 	out := make([]string, 0, len(paths))
 	for _, path := range paths {
-		if filepath.Ext(path) == ".png" {
-			out = append(out, imageSection(root, path))
+		if filepath.Ext(path) != ".png" {
 			continue
 		}
-		out = append(out, scSection(path))
+		out = append(out, imageSection(root, path))
 	}
 	return out
 }
@@ -290,35 +267,6 @@ func repoPath(root, path string) string {
 	return "./" + filepath.ToSlash(rel)
 }
 
-func scSection(path string) string {
-	name := filepath.Base(path)
-	data, err := os.ReadFile(path)
-	if err != nil {
-		fatalf("read %s: %v", path, err)
-	}
-	sum := sha256.Sum256(data)
-	return fmt.Sprintf("## %s\n\nSHA-256 `%s` (%d bytes). Recover the file with `base64 --decode`.\n\n```text\n%s```\n",
-		name, hex.EncodeToString(sum[:]), len(data), encodeBytes(data))
-}
-
-// encodeBytes matches Python's base64.encodebytes: standard encoding with a
-// newline every 76 characters, including a trailing newline.
-func encodeBytes(data []byte) string {
-	encoded := base64.StdEncoding.EncodeToString(data)
-	var b strings.Builder
-	b.Grow(len(encoded) + len(encoded)/76 + 1)
-	for len(encoded) > 0 {
-		n := 76
-		if n > len(encoded) {
-			n = len(encoded)
-		}
-		b.WriteString(encoded[:n])
-		b.WriteByte('\n')
-		encoded = encoded[n:]
-	}
-	return b.String()
-}
-
 func artifactName(keys []string) string {
 	if keys[0] == keys[len(keys)-1] {
 		return "make test " + keys[0]
@@ -331,18 +279,14 @@ func writePart(root, mdDir string, index int, keys []string, groups map[string][
 	var attachments []string
 	for _, key := range keys {
 		for _, path := range groups[key] {
-			if filepath.Ext(path) == ".png" {
-				chunks = append(chunks, imageSection(root, path))
-				attachments = append(attachments, repoPath(root, path))
+			if filepath.Ext(path) != ".png" {
 				continue
 			}
-			chunks = append(chunks, scSection(path))
+			chunks = append(chunks, imageSection(root, path))
+			attachments = append(attachments, repoPath(root, path))
 		}
 	}
 	text := strings.Join(chunks, "\n")
-	if len(text) > absoluteBodyLimit {
-		return "", nil, fmt.Errorf("artifact %d is %d bytes, above the artifact body limit", index, len(text))
-	}
 	body := filepath.Join(mdDir, "report.md")
 	if index > 1 {
 		body = filepath.Join(mdDir, fmt.Sprintf("report-%02d.md", index))
