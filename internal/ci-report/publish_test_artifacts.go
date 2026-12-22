@@ -1,7 +1,7 @@
 // Command publish_test_artifacts writes report.md for the screenshots produced
 // by make test and publishes that report as pull request artifacts.
 //
-//	go run ./scripts
+//	go run ./internal/ci-report
 //
 // Each screenshot is referenced from the Markdown report and uploaded with
 // --attach, as described in the pull request artifact docs:
