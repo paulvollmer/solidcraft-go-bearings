@@ -8,7 +8,7 @@
 //
 //	## 604
 //
-//	![604](./ball-bearings/604.png)
+//	![604](./ballbearings/604.png)
 //
 // Each artifact has at most 40 images. The attachment limit is 50.
 package main
@@ -51,7 +51,7 @@ func main() {
 	if err != nil {
 		fatalf("%v", err)
 	}
-	groups, err := collect(filepath.Join(root, "ball-bearings"))
+	groups, err := collect(filepath.Join(root, "ballbearings"))
 	if err != nil {
 		fatalf("%v", err)
 	}

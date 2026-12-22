@@ -21,8 +21,22 @@ package ballbearings
 
 import "github.com/paulvollmer/solidcraft-go/design"
 
-func Bearing%s(opts ...Option) *design.Design {
-	spec := Spec{
+// Spec%s returns the catalog dimensions for bearing %s.
+//
+//	Spec{
+//		Description:       "%s",
+//		Bore:              %s,
+//		OutsideDiameter:   %s,
+//		Width:             %s,
+//		Chamfer:           %s,
+//		BallPitchDiameter: %s,
+//		BallDiameter:      %s,
+//		NumberOfBalls:     %s,
+//	}
+//
+// The returned value is a copy. Changing it does not change Bearing%s.
+func Spec%s() Spec {
+	return Spec{
 		Description:       "%s",
 		Bore:              %s,
 		OutsideDiameter:   %s,
@@ -32,8 +46,10 @@ func Bearing%s(opts ...Option) *design.Design {
 		BallDiameter:      %s,
 		NumberOfBalls:     %s,
 	}
+}
 
-	return BearingGeneric(spec, opts...)
+func Bearing%s(opts ...Option) *design.Design {
+	return BearingGeneric(Spec%s(), opts...)
 }
 `
 
@@ -45,9 +61,8 @@ import (
 	"testing"
 
 	sc "github.com/paulvollmer/solidcraft-go"
+	"github.com/paulvollmer/solidcraft-go-bearings/ballbearings"
 	"github.com/paulvollmer/solidcraft-go/design"
-
-	ballbearings "github.com/paulvollmer/solidcraft-go-bearings/ball-bearings"
 )
 
 func TestBuild%s(t *testing.T) {
@@ -95,7 +110,7 @@ func run() error {
 	}
 
 	specsPath := filepath.Join(root, "internal", "gen", "specs.yaml")
-	outDir := filepath.Join(root, "ball-bearings")
+	outDir := filepath.Join(root, "ballbearings")
 
 	data, err := os.ReadFile(specsPath)
 	if err != nil {
@@ -112,6 +127,7 @@ func run() error {
 			fileTemplate,
 			variant.name,
 			variant.name,
+			variant.name,
 			variant.bore,
 			variant.outsideDiameter,
 			variant.width,
@@ -119,6 +135,18 @@ func run() error {
 			variant.ballPitchDiameter,
 			variant.ballDiameter,
 			variant.numberOfBalls,
+			variant.name,
+			variant.name,
+			variant.name,
+			variant.bore,
+			variant.outsideDiameter,
+			variant.width,
+			variant.chamfer,
+			variant.ballPitchDiameter,
+			variant.ballDiameter,
+			variant.numberOfBalls,
+			variant.name,
+			variant.name,
 		)
 		if err := writeGo(filepath.Join(outDir, variant.name+".go"), src); err != nil {
 			return fmt.Errorf("%s: %w", variant.name, err)
