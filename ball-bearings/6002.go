@@ -4,7 +4,7 @@ package ballbearings
 
 import "github.com/paulvollmer/solidcraft-go/design"
 
-func Bearing6002() *design.Design {
+func Bearing6002(opts ...Option) *design.Design {
 	spec := Spec{
 		Description:       "6002",
 		Bore:              15.0,
@@ -16,5 +16,5 @@ func Bearing6002() *design.Design {
 		NumberOfBalls:     9,
 	}
 
-	return BearingGeneric(spec)
+	return BearingGeneric(spec, opts...)
 }

@@ -21,7 +21,7 @@ package ballbearings
 
 import "github.com/paulvollmer/solidcraft-go/design"
 
-func Bearing%s() *design.Design {
+func Bearing%s(opts ...Option) *design.Design {
 	spec := Spec{
 		Description:       "%s",
 		Bore:              %s,
@@ -33,7 +33,7 @@ func Bearing%s() *design.Design {
 		NumberOfBalls:     %s,
 	}
 
-	return BearingGeneric(spec)
+	return BearingGeneric(spec, opts...)
 }
 `
 
@@ -51,17 +51,33 @@ import (
 )
 
 func TestBuild%s(t *testing.T) {
-	bearing := ballbearings.Bearing%s()
+	t.Run("with balls", func(t *testing.T) {
+		bearing := ballbearings.Bearing%s(ballbearings.WithBalls(true))
 
-	err := design.Build(bearing, "./test-%s.sc")
-	if err != nil {
-		t.Errorf("failed to build Bearing%s %%v", err)
-	}
+		err := design.Build(bearing, "./test-%s.sc")
+		if err != nil {
+			t.Errorf("failed to build Bearing%s %%v", err)
+		}
 
-	err = sc.Render(bearing, "./test-%s.png", &sc.RenderOptions{Width: 960, Height: 600})
-	if err != nil {
-		t.Errorf("failed to render Bearing%s %%v", err)
-	}
+		err = sc.Render(bearing, "./test-%s.png", &sc.RenderOptions{Width: 960, Height: 600})
+		if err != nil {
+			t.Errorf("failed to render Bearing%s %%v", err)
+		}
+	})
+
+	t.Run("without balls", func(t *testing.T) {
+		bearing := ballbearings.Bearing%s(ballbearings.WithBalls(false))
+
+		err := design.Build(bearing, "./test-%s-without-balls.sc")
+		if err != nil {
+			t.Errorf("failed to build Bearing%s %%v", err)
+		}
+
+		err = sc.Render(bearing, "./test-%s-without-balls.png", &sc.RenderOptions{Width: 960, Height: 600})
+		if err != nil {
+			t.Errorf("failed to render Bearing%s %%v", err)
+		}
+	})
 }
 `
 
@@ -110,6 +126,11 @@ func run() error {
 
 		testSrc := fmt.Sprintf(
 			testTemplate,
+			variant.name,
+			variant.name,
+			variant.name,
+			variant.name,
+			variant.name,
 			variant.name,
 			variant.name,
 			variant.name,
