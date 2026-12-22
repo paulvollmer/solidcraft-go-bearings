@@ -21,8 +21,10 @@ package ballbearings
 
 import "github.com/paulvollmer/solidcraft-go/design"
 
-func Bearing%s(opts ...Option) *design.Design {
-	spec := Spec{
+// Spec%s returns the catalog dimensions for bearing %s.
+// The returned value is a copy. Changing it does not change Bearing%s.
+func Spec%s() Spec {
+	return Spec{
 		Description:       "%s",
 		Bore:              %s,
 		OutsideDiameter:   %s,
@@ -32,8 +34,10 @@ func Bearing%s(opts ...Option) *design.Design {
 		BallDiameter:      %s,
 		NumberOfBalls:     %s,
 	}
+}
 
-	return BearingGeneric(spec, opts...)
+func Bearing%s(opts ...Option) *design.Design {
+	return BearingGeneric(Spec%s(), opts...)
 }
 `
 
@@ -111,6 +115,9 @@ func run() error {
 			fileTemplate,
 			variant.name,
 			variant.name,
+			variant.name,
+			variant.name,
+			variant.name,
 			variant.bore,
 			variant.outsideDiameter,
 			variant.width,
@@ -118,6 +125,8 @@ func run() error {
 			variant.ballPitchDiameter,
 			variant.ballDiameter,
 			variant.numberOfBalls,
+			variant.name,
+			variant.name,
 		)
 		if err := writeGo(filepath.Join(outDir, variant.name+".go"), src); err != nil {
 			return fmt.Errorf("%s: %w", variant.name, err)
