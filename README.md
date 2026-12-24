@@ -56,6 +56,12 @@ part := ballbearings.BearingGeneric(ballbearings.Spec{
 }, ballbearings.WithBalls(true))
 ```
 
+A catalog size uses the same function. `Bearing608` passes `Spec608` to `BearingGeneric`:
+
+```go
+bearing := ballbearings.BearingGeneric(ballbearings.Spec608(), ballbearings.WithBalls(true))
+```
+
 The function name is `Bearing` plus the designation: `625` is `Bearing625`, `6204` is `Bearing6204`.
 
 `Spec` plus the designation returns those catalog dimensions as a copy. Another assembly reads bore, outside diameter, or width from that value, then builds the part with `Bearing`:
