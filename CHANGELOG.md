@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The catalog package directory is `ballbearings`. Import `github.com/paulvollmer/solidcraft-go-bearings/ballbearings`.
+- The README shows a catalog spec passed to `BearingGeneric`, for example `BearingGeneric(Spec608(), WithBalls(true))`. `Bearing608` is that call.
 
 ## [0.1.0] - 2026-12-22
 
